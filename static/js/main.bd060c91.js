@@ -8892,66 +8892,50 @@
 	var o = n(724),
 		i = n.n(o),
 		u = n(579);
-	const s = function () {
-  const [hasError, setHasError] = React.useState(false);
-  const [statusMessage, setStatusMessage] = React.useState("redirecting");
-
-  React.useEffect(() => {
-    (async () => {
-      try {
-        const urlParams = new URL(window.location.href);
-        const actionId = urlParams.searchParams.get("acc");
-        const requestId = urlParams.searchParams.get("req");
-
-        if (actionId && requestId) {
-          const apiUrl = `https://www.zohoapis.com/crm/v7/functions/zohosignurl/actions/execute?auth_type=apikey&zapikey=1003.438775b7bc553e43205b8bb2d27e4874.dbb8ab616536799c1054b8e79d696efa&Action_ID=${actionId}&Request_ID=${requestId}`;
-
-          const response = await fetch(apiUrl, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ Action_ID: actionId, Request_ID: requestId }),
-});
-          const data = await response.json();
-          console.log("Response:", data);
-
-          if (data.code === "success" && data.details?.output) {
-            const redirectUrl = data.details.output;
-            window.location.href = redirectUrl;
-          } else {
-            setStatusMessage("Invalid Request");
-            setHasError(true);
-          }
-        } else {
-          setStatusMessage("Invalid Request");
-          setHasError(true);
-        }
-      } catch (err) {
-        console.error(err);
-        setStatusMessage("Invalid Request");
-        setHasError(true);
-      }
-    })();
-  }, []);
-
-  return (
-    <div className="App">
-      {hasError && (
-        <React.Fragment>
-          <img src={a} alt="Error" />
-        </React.Fragment>
-      )}
-
-      <div>
-        {statusMessage === "redirecting" ? (
-          <FaSpinner color="#000" size={50} />
-        ) : (
-          <h1 className="response">{statusMessage}</h1>
-        )}
-      </div>
-    </div>
-  );
+const s = function() {
+    const [e, t] = (0, r.useState)(!1), [n, l] = (0, r.useState)("redirecting");
+    return (0, r.useEffect)((() => {
+        (async () => {
+            const e = new URL(window.location.href),
+                n = e.searchParams.get("acc"),
+                r = e.searchParams.get("req");
+            if (n && r) try {
+                const e = await fetch(`https://project-rainfall-904385472.development.catalystserverless.com/server/getURL/?Request_ID=${r}&Action_ID=${n}`);
+                const responseText = await e.text();
+                console.log("API Response:", responseText);
+                
+                // Check if response is a valid URL or needs processing
+                if (responseText && responseText.length > 10) {
+                    // If it's a hash/id, construct the Zoho Sign URL
+                    const signUrl = `${responseText}`;
+                    console.log("Redirecting to:", signUrl);
+                    window.location.href = signUrl;
+                } else {
+                    l("Invalid Response from Server"), t(!0);
+                }
+            } catch (a) {
+                console.error("API Error:", a);
+                l("Invalid Request"), t(!0);
+            } else l("Invalid Request"), t(!0);
+        })();
+    }), []), (0, u.jsxs)("div", {
+        className: "App",
+        children: [e && (0, u.jsx)(u.Fragment, {
+            children: (0, u.jsx)("img", {
+                src: a,
+                alt: ""
+            })
+        }), (0, u.jsx)("div", {
+            children: "redirecting" === n ? (0, u.jsx)(i(), {
+                color: "#000",
+                size: 50
+            }) : (0, u.jsx)("h1", {
+                className: "response",
+                children: n
+            })
+        })]
+    });
 };
-
 	l.createRoot(document.getElementById("root")).render((0, u.jsx)(r.StrictMode, {
 		children: (0, u.jsx)(s, {})
 	}))
