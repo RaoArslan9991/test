@@ -8940,9 +8940,10 @@
           <img src={a} alt="Error" />
         </React.Fragment>
       )}
+
       <div>
         {statusMessage === "redirecting" ? (
-          <i color="#000" size={50}></i> // your loader/spinner component
+          <FaSpinner color="#000" size={50} />
         ) : (
           <h1 className="response">{statusMessage}</h1>
         )}
