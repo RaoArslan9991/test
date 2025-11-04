@@ -8906,7 +8906,11 @@
         if (actionId && requestId) {
           const apiUrl = `https://www.zohoapis.com/crm/v7/functions/zohosignurl/actions/execute?auth_type=apikey&zapikey=1003.438775b7bc553e43205b8bb2d27e4874.dbb8ab616536799c1054b8e79d696efa&Action_ID=${actionId}&Request_ID=${requestId}`;
 
-          const response = await fetch(apiUrl);
+          const response = await fetch(apiUrl, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ Action_ID: actionId, Request_ID: requestId }),
+});
           const data = await response.json();
           console.log("Response:", data);
 
